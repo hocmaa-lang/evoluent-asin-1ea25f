@@ -85,12 +85,9 @@ html,body{background:#eef1f5 !important}
 
   <div class="ctl winpick" id="win-pick" role="group" aria-label="חלון זמן">
     <span class="note">חלון זמן:</span>
-    <button class="seg" type="button" data-win="y" aria-pressed="false" title="התאריך האחרון שיש ב-M19. חלקי: אמזון משלימה מכירות וסשנים תוך 2–3 ימים">היום</button>
-    <button class="seg" type="button" data-win="w1" aria-pressed="false" title="היום שלפני התאריך האחרון ב-M19. גם הוא עדיין חלקי">אתמול</button>
-    <button class="seg" type="button" data-win="w2" aria-pressed="false" title="שני התאריכים האחרונים ב-M19 (עדיין חלקיים)">48 שעות</button>
-    <button class="seg" type="button" data-win="w7" aria-pressed="true" title="7 ימים עד התאריך האחרון ב-M19. היומיים האחרונים עדיין חלקיים">7 ימים</button>
-    <button class="seg" type="button" data-win="w14" aria-pressed="false">14 יום</button>
-    <button class="seg" type="button" data-win="w30" aria-pressed="false">30 יום</button>
+    <button class="seg" type="button" data-win="y" aria-pressed="false" title="התאריך האחרון שיש ב-M19. חלקי: אמזון משלימה מכירות וסשנים תוך 2–3 ימים"><span data-draw="win-ydate">—</span></button>
+    <button class="seg" type="button" data-win="w2" aria-pressed="false" title="48 שעות עד התאריך האחרון ב-M19 (עדיין חלקיות)">48 שעות</button>
+    <button class="seg" type="button" data-win="w7" aria-pressed="true" title="7 ימים עד התאריך האחרון ב-M19. היומיים האחרונים עדיין חלקיים">שבוע</button>
   </div>
 
   <p class="lead" id="takeaway" data-draw="takeaway">—</p>
@@ -145,12 +142,9 @@ html,body{background:#eef1f5 !important}
   <h3 id="windows-h">כל חלונות הזמן</h3>
   <div class="ctl winpick inline" role="group" aria-label="חלון זמן">
     <span class="note">חלון זמן:</span>
-    <button class="seg" type="button" data-win="y" aria-pressed="false" title="התאריך האחרון שיש ב-M19. חלקי: אמזון משלימה מכירות וסשנים תוך 2–3 ימים">היום</button>
-    <button class="seg" type="button" data-win="w1" aria-pressed="false" title="היום שלפני התאריך האחרון ב-M19. גם הוא עדיין חלקי">אתמול</button>
-    <button class="seg" type="button" data-win="w2" aria-pressed="false" title="שני התאריכים האחרונים ב-M19 (עדיין חלקיים)">48 שעות</button>
-    <button class="seg" type="button" data-win="w7" aria-pressed="true" title="7 ימים עד התאריך האחרון ב-M19. היומיים האחרונים עדיין חלקיים">7 ימים</button>
-    <button class="seg" type="button" data-win="w14" aria-pressed="false">14 יום</button>
-    <button class="seg" type="button" data-win="w30" aria-pressed="false">30 יום</button>
+    <button class="seg" type="button" data-win="y" aria-pressed="false" title="התאריך האחרון שיש ב-M19. חלקי: אמזון משלימה מכירות וסשנים תוך 2–3 ימים"><span data-draw="win-ydate">—</span></button>
+    <button class="seg" type="button" data-win="w2" aria-pressed="false" title="48 שעות עד התאריך האחרון ב-M19 (עדיין חלקיות)">48 שעות</button>
+    <button class="seg" type="button" data-win="w7" aria-pressed="true" title="7 ימים עד התאריך האחרון ב-M19. היומיים האחרונים עדיין חלקיים">שבוע</button>
   </div>
   <div class="tw" id="windows-table">
     <table data-source="asin_windows" data-row-key="asin,window">
@@ -221,7 +215,7 @@ window.evoFmt = {
   date: (s) => s ? d3.utcFormat('%-d.%-m')(new Date(s + 'T00:00:00Z')) : '—'
 };
 window.evoState = {asin: null, pick: null, get win() { const ok = ['y', 'w1', 'w2', 'w7', 'w14', 'w30']; let w = this.pick; if (!w) { try { const p = dash.params(); if (p && ok.includes(p.win)) w = p.win; } catch (e) {} } return ok.includes(w) ? w : 'w7'; }};
-window.evoRedraw = () => ['takeaway','fresh','k-sales','k-sales-d','k-units','k-units-d','k-spend','k-spend-d','k-tacos','k-tacos-d','k-acos','k-acos-d','k-ctr','k-ctr-d','k-cvr','k-cvr-d','prod-rows','watch','d-why','d-checks','d-spark','asin-pick','d-img','d-model','d-asin','d-price','d-title','win-rows','camp-rows','br-rows','scp-rows','sqp-rows'].forEach((n) => dash.draw(n));
+window.evoRedraw = () => ['takeaway','fresh','win-ydate','k-sales','k-sales-d','k-units','k-units-d','k-spend','k-spend-d','k-tacos','k-tacos-d','k-acos','k-acos-d','k-ctr','k-ctr-d','k-cvr','k-cvr-d','prod-rows','watch','d-why','d-checks','d-spark','asin-pick','d-img','d-model','d-asin','d-price','d-title','win-rows','camp-rows','br-rows','scp-rows','sqp-rows'].forEach((n) => dash.draw(n));
 window.evoPick = (a) => { window.evoState.asin = a; window.evoRedraw(); };
 window.evoProd = (asin) => { const p = dash.data('products'); return p.status === 'ok' ? p.data.find((r) => r.asin === asin) : null; };
 window.evoRows = (win) => { const d = dash.data('asin_windows'); return d.status === 'ok' ? d.data.filter((r) => r.window === win) : []; };
@@ -398,6 +392,11 @@ dash.calc('win_totals', {
   const tot = (w) => { const d = dash.data('win_totals'); return d.status === 'ok' && Array.isArray(d.data) ? d.data.find((r) => r.window === w) : null; };
   const mark = (src, field, where, text) => { const s = document.createElement('span'); s.dataset.source = src; s.dataset.field = field; s.dataset.where = where; s.textContent = text; return s; };
 
+  dash.draw('win-ydate', (el) => {
+    const t = tot('y');
+    if (!t) { el.textContent = '—'; return; }
+    el.replaceChildren(mark('win_totals', 'from', 'window=y', t.from.slice(8, 10).replace(/^0/, '') + '.' + t.from.slice(5, 7).replace(/^0/, '')));
+  });
   dash.draw('fresh', (el) => {
     const t = tot(window.evoState.win), p = tot(window.evoState.win + 'p');
     if (!t) { el.textContent = '—'; return; }
